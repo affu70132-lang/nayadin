@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15382d"><meta name="description" content="NAYADIN — Your Life. Your Next Chapter.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>NAYADIN — Your Life, Your Next Chapter</title>
+<style>
+:root{--green:#15382d;--green2:#1e5945;--mint:#e9f3ed;--gold:#e8c77b;--ink:#17231d;--muted:#68776e;--paper:#f6f8f5;--white:#fff;--line:#e1e9e2;--red:#b84d48}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:88px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.top{background:linear-gradient(135deg,var(--green),#28664d);color:white;padding:22px 18px 24px;border-radius:0 0 25px 25px}.brand{display:flex;align-items:center;justify-content:space-between}.logo{font-size:25px;font-weight:850;letter-spacing:2px}.tag{font-size:11px;color:#dcece2;letter-spacing:.7px}.date{margin-top:20px;font-size:13px;color:#dcece2}.greeting{font-size:24px;font-weight:750;margin:4px 0}.topstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.stat{background:#ffffff18;border:1px solid #ffffff25;border-radius:13px;padding:10px}.stat b{display:block;font-size:19px}.stat small{font-size:10px;color:#dcece2}.wrap{padding:16px;max-width:760px;margin:auto}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #183b2910}.card h3{margin:0 0 8px;font-size:14px}.big{font-size:24px;font-weight:800}.pill{display:inline-block;background:var(--mint);color:var(--green2);padding:5px 9px;border-radius:30px;font-size:11px}.btn{background:var(--green);color:white;border-radius:11px;padding:11px 14px;font-weight:650}.btn.secondary{background:var(--mint);color:var(--green)}.btn.light{background:#f1f4f1;color:var(--ink)}.btn.danger{background:#fff0ef;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.between{justify-content:space-between}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#43534a}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;color:var(--ink);outline:none}.field textarea{min-height:82px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#6a9b7e}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 3px max(7px,env(safe-area-inset-bottom));z-index:5}.tab{background:none;color:#718078;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:48px}.tab span{font-size:19px}.tab.active{color:var(--green);font-weight:800}.view{display:none}.view.active{display:block}.task{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #edf1ed}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--green);margin-top:2px}.task .tasktext{flex:1}.task small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.progress{height:8px;background:#e9eee9;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:#3d8b62;border-radius:20px}.item{padding:12px;background:white;border:1px solid var(--line);border-radius:13px;margin:8px 0}.item strong{font-size:14px}.item p{margin:5px 0;color:var(--muted);font-size:12px;white-space:pre-wrap}.empty{text-align:center;color:var(--muted);padding:25px 10px}.hidden{display:none!important}.notice{background:#fff7e5;border:1px solid #f1dfb4;color:#725b25;padding:11px;border-radius:12px;font-size:12px;margin:10px 0}.chiprow{display:flex;gap:7px;overflow:auto;padding:3px 0 8px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:20px;padding:7px 11px;font-size:12px}.chip.active{background:var(--green);color:white}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.daycell{background:white;border:1px solid var(--line);border-radius:8px;min-height:40px;text-align:center;padding:7px 0;font-size:12px}.daycell.today{border:2px solid var(--green);font-weight:800}.daycell.has{background:var(--mint)}.footer{text-align:center;color:#89958d;font-size:10px;padding:22px}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div><div class="logo">✦ NAYADIN</div><div class="tag">YOUR LIFE. YOUR NEXT CHAPTER.</div></div><button class="btn small" onclick="show('settings')">⚙️</button></div>
+ <div class="date" id="todayDate"></div><div class="greeting" id="greeting">A new day, a new start ✨</div>
+ <div class="topstats"><div class="stat"><b id="streak">0</b><small>DAY STREAK 🔥</small></div><div class="stat"><b id="doneCount">0%</b><small>TODAY'S PROGRESS</small></div><div class="stat"><b id="journalCount">0</b><small>MEMORIES SAVED</small></div></div>
+</header>
+<main class="wrap">
+<section id="home" class="view active">
+ <div class="sectionhead"><h2>Today's overview 🌱</h2><span class="pill" id="dayLabel">Day 1</span></div>
+ <div class="cards">
+  <div class="card"><h3>✅ Tasks done</h3><div class="big" id="homeTasks">0/0</div><div class="muted">Small steps count</div></div>
+  <div class="card"><h3>🙏 Prayer tracker</h3><div class="big" id="homePrayers">0/5</div><div class="muted">Your daily spiritual check-in</div></div>
+  <div class="card"><h3>💰 Today's spending</h3><div class="big" id="homeSpend">₹0</div><div class="muted">Money awareness</div></div>
+  <div class="card"><h3>📝 Life memories</h3><div class="big" id="homeMemories">0</div><div class="muted">Events & reflections</div></div>
+ </div>
+ <div class="sectionhead"><h2>Today's routine 📋</h2><button class="btn small" onclick="show('planner')">Open planner</button></div>
+ <div class="card"><div id="homeTaskList"></div><div class="progress"><i id="homeProgress" style="width:0%"></i></div></div>
+ <div class="sectionhead"><h2>Quick capture ✍️</h2></div>
+ <div class="cards">
+  <button class="card" onclick="quick('memory')">📖<br><b>Save a memory</b><div class="muted">Good, bad or special moment</div></button>
+  <button class="card" onclick="quick('task')">➕<br><b>Add a task</b><div class="muted">Plan what matters</div></button>
+  <button class="card" onclick="quick('expense')">💸<br><b>Record money</b><div class="muted">Income or expense</div></button>
+  <button class="card" onclick="quick('craving')">🌿<br><b>Recovery check-in</b><div class="muted">Track without judgement</div></button>
+ </div>
+ <div class="notice">Your entries are saved on this device. Use Settings → Export backup regularly. Do not clear browser data before exporting.</div>
+</section>
+
+<section id="planner" class="view">
+ <div class="sectionhead"><h2>Daily planner 📅</h2><input id="planDate" type="date" style="border:1px solid var(--line);border-radius:9px;padding:7px" onchange="render()"></div>
+ <div class="card"><div class="row between"><b>Daily progress</b><b id="plannerPct">0%</b></div><div class="progress" style="margin:9px 0 12px"><i id="plannerBar" style="width:0%"></i></div><div id="taskList"></div></div>
+ <div class="sectionhead"><h2>Add your own task</h2></div>
+ <div class="card">
+  <div class="field"><label>Task name / काम</label><input id="taskName" placeholder="e.g. Apply for 2 jobs"></div>
+  <div class="row"><div class="field" style="flex:1"><label>Time</label><input id="taskTime" type="time"></div><div class="field" style="flex:1"><label>Category</label><select id="taskCat"><option>Personal</option><option>Prayer</option><option>Health</option><option>Career</option><option>Business</option><option>Learning</option></select></div></div>
+  <button class="btn" onclick="addTask()">+ Add task</button>
+ </div>
+ <div class="sectionhead"><h2>Missed task reasons</h2></div><div class="muted">Tick a task as missed or leave it incomplete, then add the reason in its task details.</div>
+</section>
+
+<section id="journal" class="view">
+ <div class="sectionhead"><h2>My life journal 📖</h2><input id="journalDate" type="date" onchange="renderJournal()" style="border:1px solid var(--line);border-radius:9px;padding:7px"></div>
+ <div class="card">
+  <div class="field"><label>What happened? / Kya hua?</label><textarea id="jText" placeholder="Aaj kya achha, bura ya special hua?"></textarea></div>
+  <div class="row"><div class="field" style="flex:1"><label>Type</label><select id="jType"><option>Good moment 😊</option><option>Bad moment 🌧️</option><option>Special event ⭐</option><option>Place visited 📍</option><option>Person met 🤝</option><option>Learning 💡</option><option>Feeling ❤️</option><option>Other</option></select></div><div class="field" style="flex:1"><label>Mood</label><select id="jMood"><option>😊 Happy</option><option>😌 Calm</option><option>😐 Normal</option><option>😔 Low</option><option>😡 Angry</option><option>😰 Stressed</option><option>💪 Motivated</option></select></div></div>
+  <div class="row"><div class="field" style="flex:1"><label>Time</label><input id="jTime" type="time"></div><div class="field" style="flex:1"><label>Place / location</label><input id="jPlace" placeholder="Optional"></div></div>
+  <div class="field"><label>People involved (optional)</label><input id="jPeople" placeholder="Who was there?"></div>
+  <button class="btn" onclick="saveJournal()">Save memory</button>
+ </div>
+ <div class="sectionhead"><h2>Saved memories</h2></div><div id="journalList"></div>
+</section>
+
+<section id="health" class="view">
+ <div class="sectionhead"><h2>Health & habits 💪</h2></div>
+ <div class="card">
+  <h3>🙏 Daily prayer tracker</h3><div id="prayers"></div>
+ </div>
+ <div class="sectionhead"><h2>🌿 Recovery check-in</h2></div>
+ <div class="card">
+  <div class="field"><label>Did you use cannabis today?</label><select id="useToday"><option value="no">No</option><option value="yes">Yes</option><option value="less">Less than usual</option></select></div>
+  <div class="field"><label>Craving level (0–10)</label><input id="cravingLevel" type="range" min="0" max="10" value="0" oninput="document.getElementById('cravingNum').textContent=this.value"><b id="cravingNum">0</b>/10</div>
+  <div class="field"><label>What triggered it / what helped?</label><textarea id="recoveryNote" placeholder="No judgement. Just notice the pattern."></textarea></div>
+  <button class="btn" onclick="saveRecovery()">Save check-in</button>
+  <div id="recoveryList"></div>
+  <div class="notice">If reducing or stopping feels difficult, a doctor or government de-addiction service can help you make a safe plan. Don't replace cannabis with alcohol or unprescribed medicines.</div>
+ </div>
+ <div class="sectionhead"><h2>Daily health log</h2></div>
+ <div class="card">
+  <div class="row"><div class="field" style="flex:1"><label>Sleep (hours)</label><input id="sleep" type="number" min="0" max="24" step=".5" placeholder="7"></div><div class="field" style="flex:1"><label>Water (glasses)</label><input id="water" type="number" min="0" placeholder="8"></div></div>
+  <div class="row"><div class="field" style="flex:1"><label>Exercise (minutes)</label><input id="exercise" type="number" min="0" placeholder="20"></div><div class="field" style="flex:1"><label>Energy (1–5)</label><select id="energy"><option>3</option><option>1</option><option>2</option><option>4</option><option>5</option></select></div></div>
+  <button class="btn" onclick="saveHealth()">Save health log</button>
+ </div>
+</section>
+
+<section id="goals" class="view">
+ <div class="sectionhead"><h2>My goals & projects 🎯</h2></div>
+ <div class="card">
+  <h3>30-day journey</h3><div class="big" id="challengeDay">Day 1 / 30</div><div class="progress"><i id="challengeBar" style="width:0%"></i></div><p class="muted">Start date: 1 December 2026. Change this in settings if needed.</p>
+ </div>
+ <div class="sectionhead"><h2>Projects</h2></div>
+ <div class="cards">
+  <div class="card"><h3>🥗 Chanap0p</h3><p class="muted">Daily small business progress</p><textarea id="chananote" placeholder="Orders, ideas, marketing..." style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px"></textarea><button class="btn small" onclick="saveProject('chananote')">Save</button></div>
+  <div class="card"><h3>🕵️ The Unknown JSR</h3><p class="muted">Research, content & growth</p><textarea id="unknownnote" placeholder="Research, scripts, posts..." style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px"></textarea><button class="btn small" onclick="saveProject('unknownnote')">Save</button></div>
+ </div>
+ <div class="sectionhead"><h2>Add a personal goal</h2></div>
+ <div class="card"><div class="field"><label>Goal</label><input id="goalName" placeholder="What do you want to achieve?"></div><div class="field"><label>Target date</label><input id="goalDate" type="date"></div><button class="btn" onclick="addGoal()">Add goal</button><div id="goalList"></div></div>
+</section>
+
+<section id="career" class="view">
+ <div class="sectionhead"><h2>Career & job tracker 💼</h2></div>
+ <div class="card"><div class="field"><label>Company / clinic / shop</label><input id="jobCompany" placeholder="Name"></div><div class="field"><label>Role</label><input id="jobRole" placeholder="Pharmacy assistant"></div><div class="row"><div class="field" style="flex:1"><label>Applied on</label><input id="jobDate" type="date"></div><div class="field" style="flex:1"><label>Status</label><select id="jobStatus"><option>Interested</option><option>Applied</option><option>Called</option><option>Interview</option><option>Selected</option><option>Rejected</option><option>Follow-up</option></select></div></div><div class="field"><label>Contact / notes</label><textarea id="jobNote" placeholder="Phone, salary, follow-up date..."></textarea></div><button class="btn" onclick="addJob()">Save job record</button></div>
+ <div class="sectionhead"><h2>My applications</h2></div><div id="jobList"></div>
+</section>
+
+<section id="money" class="view">
+ <div class="sectionhead"><h2>Money manager 💰</h2></div>
+ <div class="cards"><div class="card"><h3>Total income</h3><div class="big" id="incomeTotal">₹0</div></div><div class="card"><h3>Total expenses</h3><div class="big" id="expenseTotal">₹0</div></div><div class="card"><h3>Balance</h3><div class="big" id="balanceTotal">₹0</div></div><div class="card"><h3>Debt remaining</h3><div class="big" id="debtTotal">₹0</div></div></div>
+ <div class="card" style="margin-top:10px"><div class="field"><label>Type</label><select id="moneyType"><option>Expense</option><option>Income</option><option>Debt borrowed</option><option>Debt repaid</option></select></div><div class="row"><div class="field" style="flex:1"><label>Amount ₹</label><input id="moneyAmount" type="number" min="0" placeholder="0"></div><div class="field" style="flex:1"><label>Date</label><input id="moneyDate" type="date"></div></div><div class="field"><label>Details</label><input id="moneyNote" placeholder="Food, travel, salary..."></div><button class="btn" onclick="addMoney()">Save transaction</button></div>
+ <div class="sectionhead"><h2>Transactions</h2></div><div id="moneyList"></div>
+</section>
+
+<section id="history" class="view">
+ <div class="sectionhead"><h2>My history & reports 📊</h2></div>
+ <div class="card"><div class="field"><label>Choose month</label><input id="reportMonth" type="month" onchange="renderReports()"></div><div id="reportStats"></div></div>
+ <div class="sectionhead"><h2>Calendar</h2></div><div class="card"><div id="calendar"></div></div>
+ <div class="sectionhead"><h2>All activity history</h2></div><div id="allHistory"></div>
+</section>
+
+<section id="settings" class="view">
+ <div class="sectionhead"><h2>Settings ⚙️</h2></div>
+ <div class="card">
+  <div class="field"><label>Your name</label><input id="userName" placeholder="Your name"></div>
+  <div class="field"><label>30-day challenge start date</label><input id="startDate" type="date"></div>
+  <div class="field"><label>Daily wake-up target</label><input id="wakeTime" type="time" value="07:00"></div>
+  <div class="field"><label>Preferred language</label><select id="lang"><option>Hindi + English</option><option>Hindi</option><option>English</option></select></div>
+  <button class="btn" onclick="saveSettings()">Save settings</button>
+ </div>
+ <div class="sectionhead"><h2>Data & backup</h2></div><div class="card"><p class="muted">Backup keeps your records safe. Export regularly and keep the file somewhere private.</p><div class="row"><button class="btn" onclick="exportData()">⬇ Export backup</button><label class="btn secondary">⬆ Import backup<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div><button class="btn danger" style="margin-top:12px" onclick="clearData()">Delete all app data</button></div>
+ <div class="notice">Privacy: This first version stores data in this browser on this device. It does not sync between phones or provide cloud accounts yet. Keep your backup private.</div>
+ <div class="sectionhead"><h2>Reminders 🔔</h2></div><div class="card"><p class="muted">Use Android Clock alarms for reliable reminders. Browser notifications may work only when supported and permission is enabled; background delivery is not guaranteed in this offline version.</p><button class="btn secondary" onclick="askNotifications()">Enable browser notifications</button></div>
+ <div class="footer">NAYADIN · Version 1.0 · Your Life. Your Next Chapter.</div>
+</section>
+</main>
+<nav class="tabs">
+ <button class="tab active" data-tab="home" onclick="show('home')"><span>🏠</span>Home</button>
+ <button class="tab" data-tab="planner" onclick="show('planner')"><span>📅</span>Plan</button>
+ <button class="tab" data-tab="journal" onclick="show('journal')"><span>📖</span>Journal</button>
+ <button class="tab" data-tab="health" onclick="show('health')"><span>💚</span>Health</button>
+ <button class="tab" data-tab="goals" onclick="show('goals')"><span>🎯</span>Goals</button>
+ <button class="tab" data-tab="history" onclick="show('history')"><span>📊</span>History</button>
+</nav>
+<script>
+const KEY='nayadin_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const nowTime=()=>new Date().toTimeString().slice(0,5);
+const defaultData=()=>({settings:{name:'',start:'2026-12-01',wake:'07:00',lang:'Hindi + English'},tasks:{},journals:[],recovery:[],health:[],jobs:[],money:[],goals:[],projects:{},prayers:{},taskDefs:[
+ {name:'Wake up on time',time:'07:00',cat:'Personal'},
+ {name:'Morning hygiene',time:'07:15',cat:'Personal'},
+ {name:'Exercise / walk',time:'07:30',cat:'Health'},
+ {name:'Fajr prayer',time:'',cat:'Prayer',prayer:'Fajr'},
+ {name:'Dhuhr prayer',time:'',cat:'Prayer',prayer:'Dhuhr'},
+ {name:'Asr prayer',time:'',cat:'Prayer',prayer:'Asr'},
+ {name:'Maghrib prayer',time:'',cat:'Prayer',prayer:'Maghrib'},
+ {name:'Isha prayer',time:'',cat:'Prayer',prayer:'Isha'},
+ {name:'Job search / skill',time:'10:00',cat:'Career'},
+ {name:'Chanap0p – small step',time:'17:00',cat:'Business'},
+ {name:'The Unknown JSR – small step',time:'18:00',cat:'Business'},
+ {name:'Journal & plan tomorrow',time:'21:30',cat:'Personal'}
+]});
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||defaultData()}catch(e){db=defaultData()}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function dayTasks(d=today()){if(!db.tasks[d])db.tasks[d]=db.taskDefs.map((t,i)=>({...t,id:'d'+i,done:false,reason:''}));return db.tasks[d]}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id));if(id==='settings')loadSettings();render();window.scrollTo(0,0)}
+function quick(type){show(type==='memory'?'journal':type==='task'?'planner':type==='expense'?'money':'health')}
+function addTask(){let n=taskName.value.trim();if(!n)return alert('Task name likho');dayTasks(planDate.value||today()).push({id:'x'+Date.now(),name:n,time:taskTime.value,cat:taskCat.value,done:false,reason:''});taskName.value='';taskTime.value='';save()}
+function toggleTask(d,id,checked){let t=dayTasks(d).find(x=>x.id===id);if(t){t.done=checked;if(checked)t.reason='';else t.reason=t.reason||'';save()}}
+function taskReason(d,id){let t=dayTasks(d).find(x=>x.id===id);let r=prompt('Task miss/incomplete hone ka reason? (optional)',t.reason||'');if(r!==null){t.reason=r;t.done=false;save()}}
+function renderTasks(){let d=planDate.value||today(),ts=dayTasks(d),done=ts.filter(t=>t.done).length,p=ts.length?Math.round(done/ts.length*100):0;taskList.innerHTML=ts.map(t=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${d}','${t.id}',this.checked)"><div class="tasktext"><b>${esc(t.name)}</b><small>${esc(t.time||'No time')} · ${esc(t.cat)} ${t.reason?'· Missed: '+esc(t.reason):''}</small></div><button class="btn light small" onclick="taskReason('${d}','${t.id}')">Why?</button></div>`).join('')||'<div class="empty">No tasks yet. Add your first task above.</div>';plannerPct.textContent=p+'%';plannerBar.style.width=p+'%'}
+function saveJournal(){let text=jText.value.trim();if(!text)return alert('Kuch likho');db.journals.unshift({id:Date.now(),date:journalDate.value||today(),time:jTime.value||nowTime(),text,type:jType.value,mood:jMood.value,place:jPlace.value,people:jPeople.value});jText.value='';jPlace.value='';jPeople.value='';save();renderJournal()}
+function renderJournal(){let d=journalDate.value||today(),arr=db.journals.filter(x=>x.date===d);journalList.innerHTML=arr.map(x=>`<div class="item"><div class="row between"><strong>${esc(x.type)} · ${esc(x.time)}</strong><span class="pill">${esc(x.mood)}</span></div><p>${esc(x.text)}</p><p>📍 ${esc(x.place||'Not added')} · 🤝 ${esc(x.people||'Not added')}</p><button class="btn danger small" onclick="del('journals',${x.id})">Delete</button></div>`).join('')||'<div class="empty">No memories saved for this date.</div>'}
+function saveRecovery(){db.recovery.unshift({id:Date.now(),date:today(),time:nowTime(),use:useToday.value,craving:+cravingLevel.value,note:recoveryNote.value});recoveryNote.value='';save()}
+function saveHealth(){db.health.unshift({id:Date.now(),date:today(),sleep:sleep.value,water:water.value,exercise:exercise.value,energy:energy.value});save();alert('Health log saved')}
+function savePrayer(name,checked){let d=today();db.prayers[d]=db.prayers[d]||{};db.prayers[d][name]=checked;save()}
+function addGoal(){if(!goalName.value.trim())return;db.goals.push({id:Date.now(),name:goalName.value,date:goalDate.value,done:false});goalName.value='';save()}
+function addJob(){if(!jobCompany.value.trim())return;db.jobs.unshift({id:Date.now(),company:jobCompany.value,role:jobRole.value,date:jobDate.value||today(),status:jobStatus.value,note:jobNote.value});jobCompany.value=jobRole.value=jobNote.value='';save()}
+function addMoney(){let a=+moneyAmount.value;if(!a)return alert('Amount add karo');db.money.unshift({id:Date.now(),type:moneyType.value,amount:a,date:moneyDate.value||today(),note:moneyNote.value});moneyAmount.value=moneyNote.value='';save()}
+function saveProject(id){db.projects[id]=document.getElementById(id).value;save();alert('Saved')}
+function saveSettings(){db.settings={name:userName.value,start:startDate.value||'2026-12-01',wake:wakeTime.value,lang:lang.value};save();alert('Settings saved')}
+function loadSettings(){userName.value=db.settings.name||'';startDate.value=db.settings.start||'2026-12-01';wakeTime.value=db.settings.wake||'07:00';lang.value=db.settings.lang||'Hindi + English';}
+function del(key,id){if(confirm('Delete this record?')){db[key]=db[key].filter(x=>x.id!==id);save()}}
+function render(){let d=today(),ts=dayTasks(d),done=ts.filter(t=>t.done).length,p=ts.length?Math.round(done/ts.length*100):0;todayDate.textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});greeting.textContent=(db.settings.name?'Hello, '+db.settings.name+'! ':'A new day, a new start ')+(new Date().getHours()<12?'☀️':new Date().getHours()<18?'🌤️':'🌙');let start=new Date(db.settings.start+'T00:00:00'),diff=Math.max(1,Math.floor((new Date(d+'T00:00:00')-start)/86400000)+1);dayLabel.textContent='Day '+diff;challengeDay.textContent='Day '+Math.min(30,diff)+' / 30';challengeBar.style.width=Math.min(100,diff/30*100)+'%';doneCount.textContent=p+'%';homeTasks.textContent=done+'/'+ts.length;homeProgress.style.width=p+'%';homeTaskList.innerHTML=ts.slice(0,5).map(t=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${d}','${t.id}',this.checked)"><div class="tasktext"><b>${esc(t.name)}</b><small>${esc(t.time||'Anytime')}</small></div></div>`).join('');let pr=db.prayers[d]||{};homePrayers.textContent=['Fajr','Dhuhr','Asr','Maghrib','Isha'].filter(x=>pr[x]).length+'/5';homeSpend.textContent='₹'+db.money.filter(x=>x.date===d&&x.type==='Expense').reduce((s,x)=>s+x.amount,0);homeMemories.textContent=db.journals.filter(x=>x.date===d).length;journalCount.textContent=db.journals.length;let streak=0;for(let i=0;i<365;i++){let dt=new Date();dt.setDate(dt.getDate()-i);let k=dt.toISOString().slice(0,10);if(db.tasks[k]?.some(t=>t.done))streak++;else if(i===0)continue;else break}document.getElementById('streak').textContent=streak;renderTasks();renderJournal();renderHealth();renderGoals();renderCareer();renderMoney();renderReports()}
+function renderHealth(){let names=['Fajr','Dhuhr','Asr','Maghrib','Isha'],p=db.prayers[today()]||{};prayers.innerHTML=names.map(n=>`<div class="task"><input type="checkbox" ${p[n]?'checked':''} onchange="savePrayer('${n}',this.checked)"><div class="tasktext"><b>${n}</b><small>Daily prayer check-in</small></div></div>`).join('');recoveryList.innerHTML=db.recovery.slice(0,5).map(x=>`<div class="item"><strong>${x.date} · ${x.time}</strong><p>Use: ${esc(x.use)} · Craving: ${x.craving}/10</p><p>${esc(x.note)}</p></div>`).join('');}
+function renderGoals(){chananote.value=db.projects.chananote||'';unknownnote.value=db.projects.unknownnote||'';goalList.innerHTML=db.goals.map(g=>`<div class="task"><input type="checkbox" ${g.done?'checked':''} onchange="let x=db.goals.find(a=>a.id===${g.id});x.done=this.checked;save()"><div class="tasktext"><b>${esc(g.name)}</b><small>${g.date||'No target date'}</small></div></div>`).join('')}
+function renderCareer(){jobList.innerHTML=db.jobs.map(j=>`<div class="item"><div class="row between"><strong>${esc(j.company)}</strong><span class="pill">${esc(j.status)}</span></div><p>${esc(j.role)} · ${esc(j.date)}</p><p>${esc(j.note)}</p><button class="btn light small" onclick="let s=prompt('Update status', '${esc(j.status)}');if(s){j.status=s;save()}">Update</button><button class="btn danger small" onclick="del('jobs',${j.id})">Delete</button></div>`).join('')||'<div class="empty">No job records yet.</div>'}
+function renderMoney(){let income=db.money.filter(x=>x.type==='Income').reduce((s,x)=>s+x.amount,0),expenses=db.money.filter(x=>x.type==='Expense').reduce((s,x)=>s+x.amount,0),borrowed=db.money.filter(x=>x.type==='Debt borrowed').reduce((s,x)=>s+x.amount,0),repaid=db.money.filter(x=>x.type==='Debt repaid').reduce((s,x)=>s+x.amount,0);incomeTotal.textContent='₹'+income;expenseTotal.textContent='₹'+expenses;balanceTotal.textContent='₹'+(income-expenses);debtTotal.textContent='₹'+(borrowed-repaid);moneyList.innerHTML=db.money.map(x=>`<div class="item"><div class="row between"><strong>${esc(x.type)} · ₹${x.amount}</strong><span class="muted">${esc(x.date)}</span></div><p>${esc(x.note)}</p><button class="btn danger small" onclick="del('money',${x.id})">Delete</button></div>`).join('')||'<div class="empty">No transactions yet.</div>'}
+function renderReports(){if(!reportMonth.value)reportMonth.value=today().slice(0,7);let m=reportMonth.value,j=db.journals.filter(x=>x.date.startsWith(m)),t=Object.entries(db.tasks).filter(([k])=>k.startsWith(m)).flatMap(x=>x[1]),done=t.filter(x=>x.done).length,sp=db.money.filter(x=>x.date.startsWith(m)&&x.type==='Expense').reduce((s,x)=>s+x.amount,0);reportStats.innerHTML=`<div class="cards"><div class="card"><h3>Tasks completed</h3><div class="big">${done}/${t.length}</div></div><div class="card"><h3>Memories</h3><div class="big">${j.length}</div></div><div class="card"><h3>Expenses</h3><div class="big">₹${sp}</div></div><div class="card"><h3>Job records</h3><div class="big">${db.jobs.filter(x=>x.date.startsWith(m)).length}</div></div></div>`;let [y,mo]=m.split('-').map(Number),first=new Date(y,mo-1,1),days=new Date(y,mo,0).getDate(),offset=(first.getDay()+6)%7,html='<div class="calendar-grid">'+['M','T','W','T','F','S','S'].map(x=>`<div class="muted" style="text-align:center">${x}</div>`).join('');for(let i=0;i<offset;i++)html+='<div></div>';for(let n=1;n<=days;n++){let k=`${m}-${String(n).padStart(2,'0')}`,has=db.journals.some(x=>x.date===k)||db.tasks[k]?.some(x=>x.done);html+=`<div class="daycell ${k===today()?'today':''} ${has?'has':''}" onclick="planDate.value='${k}';show('planner')">${n}${has?' •':''}</div>`}calendar.innerHTML=html+'</div>';let all=[...db.journals.map(x=>({...x,kind:'Journal',label:x.type})),...db.money.map(x=>({...x,kind:'Money',label:x.type})),...db.jobs.map(x=>({...x,kind:'Job',label:x.company}))].sort((a,b)=>(b.date||'').localeCompare(a.date||''));allHistory.innerHTML=all.slice(0,30).map(x=>`<div class="item"><strong>${esc(x.date)} · ${esc(x.kind)}: ${esc(x.label||'')}</strong><p>${esc(x.text||x.note||x.role||'')}</p></div>`).join('')||'<div class="empty">Your life history will appear here as you add records.</div>'}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nayadin-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.settings||!x.tasks)throw Error();db=x;save();alert('Backup restored')}catch(err){alert('Invalid backup file')}};r.readAsText(f)}
+function clearData(){if(confirm('All NAYADIN data on this device will be deleted. Export a backup first. Continue?')){localStorage.removeItem(KEY);db=defaultData();save()}}
+function askNotifications(){if(!('Notification'in window))return alert('Notifications are not supported in this browser. Use Clock alarms.');Notification.requestPermission().then(p=>alert(p==='granted'?'Permission enabled. Background reminders are not guaranteed.':'Permission not enabled.'))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+planDate.value=today();journalDate.value=today();moneyDate.value=today();jobDate.value=today();loadSettings();render();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
